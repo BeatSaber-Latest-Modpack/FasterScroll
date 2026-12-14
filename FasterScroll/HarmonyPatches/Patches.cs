@@ -3,7 +3,7 @@ using HMUI;
 using UnityEngine.EventSystems;
 using UnityEngine;
 using VRUIControls;
-using Libraries.HM.HMLib.VR;
+using BeatSaber.Haptics;
 
 // SongList Container address :
 // Wrapper/ScreenSystem/ScreenContainer/MainScreen/LevelSelectionNavigationController/LevelCollectionNavigationController/LevelCollecionViewController/LevelsTableView/TableView

@@ -4,6 +4,7 @@ using IPA;
 using UnityEngine;
 using IPALogger = IPA.Logging.Logger;
 using BeatSaberMarkupLanguage.Settings;
+using BeatSaberMarkupLanguage.Util;
 using IPA.Config;
 using IPA.Config.Stores;
 
@@ -27,19 +28,37 @@ namespace FasterScroll
             PluginConfig.Instance = conf.Generated<PluginConfig>();
         }
 
+        private static bool m_bSettingsRegistered;
+
+        // BSMLSettings is Zenject-backed and unavailable until the main menu initializes
+        private static void OnMainMenuInitializing()
+        {
+            MainMenuAwaiter.MainMenuInitializing -= OnMainMenuInitializing;
+            if (m_bSettingsRegistered)
+                return;
+            BSMLSettings.Instance.AddSettingsMenu("FasterScroll", "FasterScroll.Views.Settings.bsml", PluginSettings.instance);
+            m_bSettingsRegistered = true;
+        }
+
 #region Disableable
         [OnStart]
         public void OnApplicationStart()
         {
-            BSMLSettings.instance.AddSettingsMenu("FasterScroll", "FasterScroll.Views.Settings.bsml", PluginSettings.instance);
             new GameObject("FasterScrollController").AddComponent<FasterScrollController>();
+            MainMenuAwaiter.MainMenuInitializing += OnMainMenuInitializing;
             ApplyHarmonyPatches();
         }
 
         [OnExit]
         public void OnApplicationQuit()
         {
-            BSMLSettings.instance.RemoveSettingsMenu(PluginSettings.instance);
+            MainMenuAwaiter.MainMenuInitializing -= OnMainMenuInitializing;
+            try
+            {
+                if (m_bSettingsRegistered)
+                    BSMLSettings.Instance.RemoveSettingsMenu(PluginSettings.instance);
+            }
+            catch (Exception ex) { Plugin.Log?.Debug(ex); }
             RemoveHarmonyPatches();
         }
 #endregion

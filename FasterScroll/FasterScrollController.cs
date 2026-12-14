@@ -4,7 +4,7 @@ using HMUI;
 using IPA.Utilities;
 using VRUIControls;
 using System.Linq;
-using Libraries.HM.HMLib.VR;
+using BeatSaber.Haptics;
 
 #if DEBUG_FASTERSCROLL
 using System.Collections;
@@ -145,7 +145,7 @@ namespace FasterScroll
         public static void PostHandlePointerDidEnter()
         {
             if (m_oHaptic == null)
-                SetHapticFeedbackController();
+                SetHapticFeedbackManager();
 
             switch (PluginConfig.Instance.CustomRumbleMode)
             {
@@ -170,19 +170,19 @@ namespace FasterScroll
         public static void PostHandlePointerDidExit()
         {
             if (m_oHaptic == null)
-                SetHapticFeedbackController();
+                SetHapticFeedbackManager();
 
             ResetInertia();
             m_fRumbleStrength = StockRumbleStrength;
         }
 
-        private static void SetHapticFeedbackController()
+        private static void SetHapticFeedbackManager()
         {
             VRInputModule vrInputModule = Resources.FindObjectsOfTypeAll<VRInputModule>().FirstOrDefault();
             if (vrInputModule != null)
-                m_oHaptic = vrInputModule.GetField<HapticFeedbackController, VRInputModule>("_hapticFeedbackController");
+                m_oHaptic = vrInputModule.GetField<HapticFeedbackManager, VRInputModule>("_hapticFeedbackManager");
             else
-                Plugin.Log?.Error($"Couldn't find HapticFeedbackController");
+                Plugin.Log?.Error($"Couldn't find HapticFeedbackManager");
         }
 
 
@@ -191,7 +191,7 @@ namespace FasterScroll
         private static float m_fScrollTimer;
         private static float m_fStockScrollSpeed;
 
-        private static HapticFeedbackController m_oHaptic;
+        private static HapticFeedbackManager m_oHaptic;
         private static float m_fRumbleStrength;
 
         /******************************

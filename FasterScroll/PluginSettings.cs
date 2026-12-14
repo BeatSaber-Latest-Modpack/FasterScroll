@@ -4,6 +4,7 @@ using System.Linq;
 using BeatSaberMarkupLanguage.Components;
 using BeatSaberMarkupLanguage.Parser;
 using UnityEngine.XR;
+using BeatSaberMarkupLanguage.Util;
 
 namespace FasterScroll
 {
@@ -156,7 +157,7 @@ namespace FasterScroll
             get 
             {
                 InputDevice hand = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-                return (hand.name != null && name.ToUpper().Contains("KNUCKLES")); // hand.name can be null if fpfc
+                return (hand.name != null && hand.name.ToUpper().Contains("KNUCKLES")); // hand.name can be null if fpfc
             }
             set { NotifyPropertyChanged(); }
         }
